@@ -550,6 +550,15 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
 .photoscene .kicker { float: none; margin: 0 0 6px; flex-direction: row; align-items: baseline; gap: 18px; text-align: left; }
 /* room for the top of big letters, which reach a few pixels above their line */
 .module .content { padding-top: 8px; }
+
+/* cards for outcomes and the story log */
+.module .content .spotcard .pin, .module .content .spotgone .pin, .module .content .spotcard .prompt, .module .content .spotgone .prompt { display: none; }
+.module .content .spotcard .oj .oh, .module .content .spotgone .oj .oh, .module .content .spotcard .eh .ja, .module .content .spotgone .eh .ja { display: block; font: 900 calc(54px * var(--sk))/1.25 var(--jp); color: var(--text); }
+.module .content .spotcard .eh .en, .module .content .spotgone .eh .en { display: block; margin-top: calc(6px * var(--sk)); font: 700 calc(34px * var(--sk))/1.25 var(--en); color: var(--orange); }
+.module .content .spotcard .oj .ob, .module .content .spotgone .oj .ob, .module .content .spotcard .eb .ja, .module .content .spotgone .eb .ja { display: block; margin-top: calc(20px * var(--sk)); font-size: calc(50px * var(--sk)); line-height: 1.45; color: var(--text); font-weight: 400; }
+.module .content .spotcard .out-en, .module .content .spotcard > div > .en, .module .content .spotcard .eb .en, .module .content .spotgone > div > .en, .module .content .spotgone .eb .en { display: block; margin-top: calc(12px * var(--sk)); font-size: calc(40px * var(--sk)); line-height: 1.35; color: var(--soft); }
+.module .content .spotcard > div > .en b, .module .content .spotgone > div > .en b { color: var(--orange); }
+body.mode-en .module .content .spotcard > div > .en, body.mode-en .module .content .spotcard .eb .en { font-size: calc(50px * var(--sk)); color: var(--text); }
 </style></head>
 <body><div id="stage"><div id="view"><div id="plane"></div><div class="glow-veil"></div></div>
 <div id="hud"></div><div id="pagenum"></div><div id="timer"></div><div id="langhint"></div></div>
@@ -736,7 +745,6 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     }
     if (s.motto) { steps += 1; html += '<div class="motto rev pop" data-step="' + steps + '">' + t(s.motto) + '</div>'; }
     const spot = (s.items || []).length >= 3;
-    if (spot && !s.stats && !s.motto) steps += 1; // last click: the whole list
     c.innerHTML = html;
     return { el: c, steps, spot: spot ? '.item' : null, onStep(k) {
       c.querySelectorAll('.item').forEach((it, i) => it.classList.toggle('sel', i + 1 === k));
@@ -932,7 +940,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
       s.items.map((it, i) => '<div class="entry rev" data-step="' + (i + 1) + '" data-type="1"><div class="eh"><span class="prompt">&gt;</span>' + t(it.head) + '</div><div class="eb">' + t(it.body) + '</div></div>').join('');
     c.appendChild(win);
     if (s.photo) { c.classList.add('logpic'); c.insertAdjacentHTML('beforeend', '<div class="sidepic rev pop" data-step="0"><img alt="" src="' + s.photo + '"></div>'); }
-    return { el: c, steps: s.items.length };
+    return { el: c, steps: s.items.length, spot: '.entry' };
   };
 
   // Photo scene: text left, photo in a camera frame right
@@ -954,7 +962,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     html += '</div><div class="glabel">' + t(s.outcomesLabel) + '</div><div class="outs">';
     s.outcomes.forEach((o, i) => { html += '<div class="out rev" data-step="' + (i + 2) + '"><span class="pin"></span><div><div class="oj"><span class="ja oh">' + esc(plain(o.head)) + '</span><span class="ja ob">' + esc(plain(o.body)) + '</span></div><div class="en"><b>' + esc(o.head.en) + '</b> ' + esc(o.body.en) + '</div></div></div>'; });
     c.innerHTML = html + '</div>';
-    return { el: c, steps: s.outcomes.length + 1, onStep(k, instant) {
+    return { el: c, steps: s.outcomes.length + 1, spot: '.out', onStep(k, instant) {
       c.querySelectorAll('.goal').forEach((g, i) => {
         const on = k >= 1;
         if (instant || !on) g.classList.toggle('done', on);
@@ -1039,7 +1047,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     const c = h('div', 'plugscene');
     c.innerHTML = head(s) + '<div class="plugs">' + s.items.map((it, i) =>
       '<div class="plug rev" data-step="' + (i + 1) + '"><span class="socket"><i></i><i></i><i></i><i></i></span><div class="pgh">' + t(it.head) + '</div><div class="pgb">' + t(it.body) + '</div></div>').join('') + '</div>';
-    return { el: c, steps: s.items.length + 1, spot: '.plug' };
+    return { el: c, steps: s.items.length, spot: '.plug' };
   };
 
   // Secure boot choice, then locks snapping shut and the flash/RAM data scrambling
@@ -1517,6 +1525,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     const card = h('div', 'spotcard');
     card.innerHTML = cur.innerHTML; card._src = cur;
     card.querySelectorAll('[style]').forEach(e => { e.style.fontSize = ''; e.style.lineHeight = ''; }); // list sizes stay in the list
+    card.querySelectorAll('[data-full]').forEach(e => { e.textContent = e.dataset.full; }); // typing text shows whole on the card
     content.appendChild(card);
     if (!sizeCard(card, content)) { // slide not on screen yet: size it once it is
       let n = 0; const retry = () => { if (card.isConnected && !sizeCard(card, content) && ++n < 60) setTimeout(retry, 50); }; setTimeout(retry, 50);
