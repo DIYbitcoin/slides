@@ -510,23 +510,23 @@ body.mode-en .menu.big .item .body .en { font-size: calc(32px * var(--k)); line-
 
 /* ---------- spotlight: the clicked point as a big card ---------- */
 .content > * { transition: opacity .45s ease; }
-.content.spotlit > *:not(.spotcard):not(.spotgone) { opacity: .16; }
-.spotcard, .spotgone { position: absolute; z-index: 5; width: 1500px; padding: calc(44px * var(--sk)) calc(56px * var(--sk)); border-radius: 26px;
+.module .content.spotlit > *:not(.spotcard):not(.spotgone) { opacity: .16; }
+.module .content .spotcard, .module .content .spotgone { position: absolute; z-index: 5; width: 1500px; padding: calc(30px * var(--sk)) calc(44px * var(--sk)); border-radius: 26px;
   background: linear-gradient(180deg, #17120b, #0e0c09); border: 2px solid rgba(247,147,26,.6);
   box-shadow: 0 0 0 1px rgba(247,147,26,.15), 0 30px 90px rgba(0,0,0,.7), 0 0 80px rgba(247,147,26,.18); text-wrap: balance; }
-.spotgone { pointer-events: none; }
-.spotcard .icon, .spotgone .icon { width: calc(120px * var(--sk)); height: calc(120px * var(--sk)); margin-bottom: calc(18px * var(--sk)); }
-.spotcard .icon svg, .spotgone .icon svg { width: calc(64px * var(--sk)); height: calc(64px * var(--sk)); }
-.spotcard .socket, .spotgone .socket { display: none; }
-.spotcard .head .ja, .spotcard .pgh .ja, .spotgone .head .ja, .spotgone .pgh .ja { display: block; font: 900 calc(64px * var(--sk))/1.3 var(--jp); color: var(--text); }
-.spotcard .head .en, .spotcard .pgh .en, .spotgone .head .en, .spotgone .pgh .en { display: block; margin: calc(6px * var(--sk)) 0 0; font: 700 calc(38px * var(--sk))/1.3 var(--en); color: var(--orange); letter-spacing: 0; }
-.spotcard .body, .spotcard .pgb, .spotgone .body, .spotgone .pgb { margin-top: calc(26px * var(--sk)); }
-.spotcard .body .ja, .spotcard .pgb .ja, .spotgone .body .ja, .spotgone .pgb .ja { display: block; font-size: calc(48px * var(--sk)); line-height: 1.5; color: var(--text); margin: 0; }
-.spotcard .body .en, .spotcard .pgb .en, .spotgone .body .en, .spotgone .pgb .en { display: block; font-size: calc(34px * var(--sk)); line-height: 1.4; color: var(--soft); margin-top: calc(14px * var(--sk)); }
-body.mode-en .spotcard .head .en, body.mode-en .spotcard .pgh .en { font-size: calc(64px * var(--sk)); color: var(--text); }
-body.mode-en .spotcard .body .en, body.mode-en .spotcard .pgb .en { font-size: calc(48px * var(--sk)); color: var(--text); }
-body.mode-en .spotcard .ja:not(.keep) { display: none; }
-body.static .spotcard, body.static .spotgone { display: none; }
+.module .content .spotgone { pointer-events: none; }
+.module .content .spotcard .icon, .module .content .spotgone .icon { width: calc(76px * var(--sk)); height: calc(76px * var(--sk)); margin-bottom: calc(12px * var(--sk)); }
+.module .content .spotcard .icon svg, .module .content .spotgone .icon svg { width: calc(42px * var(--sk)); height: calc(42px * var(--sk)); }
+.module .content .spotcard .socket, .module .content .spotgone .socket { display: none; }
+.module .content .spotcard .head .ja, .module .content .spotcard .pgh .ja, .module .content .spotgone .head .ja, .module .content .spotgone .pgh .ja { display: block; font: 900 calc(54px * var(--sk))/1.25 var(--jp); color: var(--text); }
+.module .content .spotcard .head .en, .module .content .spotcard .pgh .en, .module .content .spotgone .head .en, .module .content .spotgone .pgh .en { display: block; margin: calc(6px * var(--sk)) 0 0; font: 700 calc(34px * var(--sk))/1.25 var(--en); color: var(--orange); letter-spacing: 0; }
+.module .content .spotcard .body, .module .content .spotcard .pgb, .module .content .spotgone .body, .module .content .spotgone .pgb { margin-top: calc(20px * var(--sk)); }
+.module .content .spotcard .body .ja, .module .content .spotcard .pgb .ja, .module .content .spotgone .body .ja, .module .content .spotgone .pgb .ja { display: block; font-size: calc(50px * var(--sk)); line-height: 1.45; color: var(--text); margin: 0; }
+.module .content .spotcard .body .en, .module .content .spotcard .pgb .en, .module .content .spotgone .body .en, .module .content .spotgone .pgb .en { display: block; font-size: calc(40px * var(--sk)); line-height: 1.35; color: var(--soft); margin-top: calc(12px * var(--sk)); }
+body.mode-en .module .content .spotcard .head .en, body.mode-en .module .content .spotcard .pgh .en { font-size: calc(64px * var(--sk)); color: var(--text); }
+body.mode-en .module .content .spotcard .body .en, body.mode-en .module .content .spotcard .pgb .en { font-size: calc(48px * var(--sk)); color: var(--text); }
+body.mode-en .module .content .spotcard .ja:not(.keep) { display: none; }
+body.static .module .content .spotcard, body.static .module .content .spotgone { display: none; }
 </style></head>
 <body><div id="stage"><div id="view"><div id="plane"></div><div class="glow-veil"></div></div>
 <div id="hud"></div><div id="pagenum"></div><div id="timer"></div><div id="langhint"></div></div>
@@ -1447,6 +1447,20 @@ body.static .spotcard, body.static .spotgone { display: none; }
       const tick = setInterval(() => { n += 2; sp.textContent = full.slice(0, n); sp.appendChild(caret); if (n >= full.length) { clearInterval(tick); setTimeout(() => caret.remove(), 900); } }, 45);
     });
   }
+  // the card fills the slide: grow its text until the card is as tall as the slide allows
+  function sizeCard(card, content) {
+    const W = content.offsetWidth, H = content.offsetHeight;
+    if (!W || !H) return false;
+    card.style.width = Math.round(W * 0.96) + 'px';
+    const fitsCard = sk => { card.style.setProperty('--sk', sk); return card.offsetHeight <= H * 0.9 && card.scrollWidth <= card.clientWidth + 1; };
+    let lo = 0.4, hi = 3.2;
+    if (fitsCard(hi)) lo = hi;
+    else for (let n = 0; n < 9; n++) { const m = (lo + hi) / 2; if (fitsCard(m)) lo = m; else hi = m; }
+    card.style.setProperty('--sk', Math.floor(lo * 100) / 100);
+    card.style.left = Math.round((W - card.offsetWidth) / 2) + 'px';
+    card.style.top = Math.round((H - card.offsetHeight) / 2) + 'px';
+    return true;
+  }
   function spotlight(b, instant) {
     const content = b.mod.querySelector('.content');
     const sc = () => content.getBoundingClientRect().width / content.offsetWidth;
@@ -1466,13 +1480,11 @@ body.static .spotcard, body.static .spotgone { display: none; }
     if (!cur) return;
     const card = h('div', 'spotcard');
     card.innerHTML = cur.innerHTML; card._src = cur;
+    card.querySelectorAll('[style]').forEach(e => { e.style.fontSize = ''; e.style.lineHeight = ''; }); // list sizes stay in the list
     content.appendChild(card);
-    // biggest text that still fits the card in the slide
-    const W = content.offsetWidth, H = content.offsetHeight;
-    let sk = 1; card.style.setProperty('--sk', sk);
-    while (sk > 0.5 && card.offsetHeight > H * 0.86) { sk -= 0.05; card.style.setProperty('--sk', sk); }
-    card.style.left = Math.round((W - card.offsetWidth) / 2) + 'px';
-    card.style.top = Math.round((H - card.offsetHeight) / 2 + H * 0.04) + 'px';
+    if (!sizeCard(card, content)) { // slide not on screen yet: size it once it is
+      let n = 0; const retry = () => { if (card.isConnected && !sizeCard(card, content) && ++n < 60) setTimeout(retry, 50); }; setTimeout(retry, 50);
+    }
     if (!instant && b.mod.style.display !== 'none') {
       const k = sc(), er = cur.getBoundingClientRect(), fr = card.getBoundingClientRect();
       const dx = (er.left + er.width / 2 - fr.left - fr.width / 2) / k, dy = (er.top + er.height / 2 - fr.top - fr.height / 2) / k;
