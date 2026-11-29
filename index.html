@@ -374,17 +374,17 @@ body.mode-en .dcard .dh .en { font: 900 calc(54px * var(--k))/calc(70px * var(--
 body.mode-en .dcard .db .en { font-size: calc(34px * var(--k)); line-height: calc(50px * var(--k)); color: var(--soft); margin-top: 28px; }
 
 /* ESP32-P4 die */
-.focus.die { grid-template-columns: 580px 1fr; top: 244px; }
-.diebox svg { width: 560px; height: 452px; }
+.focus.die { grid-template-columns: 610px 1fr; top: 236px; }
+.diebox svg { width: 600px; height: 484px; }
 .devboard { fill: none; stroke: #1d2129; stroke-width: 3; transition: all .6s; }
 .devboard.on { fill: rgba(20,40,24,.45); stroke: var(--orange); filter: drop-shadow(0 0 14px rgba(247,147,26,.5)); }
 .devhole { fill: #0c0e13; stroke: #2a2f3a; stroke-width: 2; }
 .die { fill: #121419; stroke: #3a3f49; stroke-width: 3; transition: all .6s; }
 .die.on { stroke: var(--orange); filter: drop-shadow(0 0 18px rgba(247,147,26,.6)); }
-.dietag { font: 900 30px var(--mono); fill: var(--dim); letter-spacing: 4px; transition: fill .6s; }
+.dietag { font: 900 34px var(--mono); fill: var(--soft); letter-spacing: 4px; transition: fill .6s; }
 .dietag.on { fill: var(--orange); }
-.blk rect { fill: #1a1d24; stroke: #2e333d; stroke-width: 2; transition: all .5s; }
-.blk text { font: 700 17px var(--mono); fill: #6b7280; letter-spacing: 1px; transition: fill .5s; }
+.blk rect { fill: #1d212a; stroke: #4a505c; stroke-width: 2; transition: all .5s; }
+.blk text { font: 800 23px var(--mono); fill: #c9ced8; letter-spacing: 0; transition: fill .5s; }
 .blk.on rect { fill: #3a2408; stroke: var(--orange); filter: drop-shadow(0 0 12px rgba(247,147,26,.8)); }
 .blk.on text { fill: #ffd08a; }
 .focus.die .dcard .dh .ja { font-size: calc(50px * var(--k)); line-height: calc(64px * var(--k)); }
@@ -527,6 +527,10 @@ body.mode-en .module .content .spotcard .head .en, body.mode-en .module .content
 body.mode-en .module .content .spotcard .body .en, body.mode-en .module .content .spotcard .pgb .en { font-size: calc(48px * var(--sk)); color: var(--text); }
 body.mode-en .module .content .spotcard .ja:not(.keep) { display: none; }
 body.static .module .content .spotcard, body.static .module .content .spotgone { display: none; }
+
+.diecap { margin-top: 6px; text-align: center; }
+.diecap .ja { display: block; font-size: calc(24px * var(--k)); line-height: calc(32px * var(--k)); color: var(--soft); }
+.diecap .en { display: block; font-size: calc(20px * var(--k)); line-height: calc(28px * var(--k)); color: var(--dim); }
 </style></head>
 <body><div id="stage"><div id="view"><div id="plane"></div><div class="glow-veil"></div></div>
 <div id="hud"></div><div id="pagenum"></div><div id="timer"></div><div id="langhint"></div></div>
@@ -973,6 +977,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     const wrap = h('div', 'focus die'); c.appendChild(wrap);
     const box = h('div', 'diebox'); wrap.appendChild(box);
     const sv = svg('svg', { viewBox: '0 0 620 500' }); box.appendChild(sv);
+    box.insertAdjacentHTML('beforeend', '<div class="diecap">' + t({ ja: 'チップに内蔵されたハードウェア（簡略図）', en: 'Hardware built into the chip (simplified)' }) + '</div>');
     const brd = svg('rect', { x: 6, y: 6, width: 608, height: 488, rx: 26, class: 'devboard' }, sv);
     for (let i = 0; i < 20; i++) { svg('circle', { cx: 40 + i * 28, cy: 30, r: 7, class: 'devhole' }, sv); svg('circle', { cx: 40 + i * 28, cy: 470, r: 7, class: 'devhole' }, sv); }
     const g = svg('g', {}, sv);
