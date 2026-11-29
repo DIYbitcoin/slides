@@ -71,9 +71,10 @@ body.mode-en .ja:not(.keep) { display: none !important; }
 body.mode-ja .en { display: none !important; }
 body.mode-en .en { color: var(--text); }
 
-.kicker { font: 700 calc(22px * var(--k)) var(--mono); letter-spacing: 6px; color: var(--orange); text-transform: uppercase; display: flex; gap: 18px; align-items: baseline; }
-.kicker .ja { font-family: var(--jp); letter-spacing: 2px; font-size: calc(24px * var(--k)); }
-.h1 { margin-top: 10px; display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; }
+/* the section label sits at the right of the title row, as a two line tag */
+.kicker { float: right; margin: 4px 0 6px 48px; text-align: right; font: 700 calc(24px * var(--k)) var(--mono); letter-spacing: 4px; color: var(--orange); text-transform: uppercase; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 2px; }
+.kicker .ja { font-family: var(--jp); letter-spacing: 2px; font-size: calc(34px * var(--k)); font-weight: 800; }
+.h1 { margin-top: 0; display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; }
 .h1 .ja { font-size: calc(58px * var(--k)); line-height: calc(70px * var(--k)); font-weight: 800; letter-spacing: 1px; }
 .h1 .en { font-size: calc(34px * var(--k)); line-height: calc(44px * var(--k)); font-weight: 500; }
 body.mode-en .h1 .en { font-size: calc(64px * var(--k)); line-height: calc(84px * var(--k)); font-weight: 700; }
@@ -365,13 +366,13 @@ body.mode-en .fi .led { grid-row: 1; }
 .dcard { position: absolute; inset: 0; padding: 40px 44px; border-radius: 20px; border: 2px solid rgba(247,147,26,.45); background: linear-gradient(180deg, #15110b, #0e0c09);
   box-shadow: 0 0 40px rgba(247,147,26,.1); opacity: 0; transform: translateX(40px); transition: opacity .45s, transform .45s; pointer-events: none; }
 .dcard.on { opacity: 1; transform: none; }
-.dcard .dn { font: 700 calc(20px * var(--k)) var(--mono); color: var(--orange); letter-spacing: 4px; }
-.dcard .dh .ja { display: block; font-size: calc(54px * var(--k)); line-height: calc(70px * var(--k)); font-weight: 900; margin-top: 16px; }
-.dcard .dh .en { display: block; font: 700 calc(26px * var(--k)) var(--mono); color: var(--amber); letter-spacing: 1px; margin-top: 4px; }
-.dcard .db .ja { display: block; font-size: calc(34px * var(--k)); line-height: calc(52px * var(--k)); color: var(--soft); margin-top: 28px; }
-.dcard .db .en { display: block; font-size: calc(24px * var(--k)); line-height: calc(35px * var(--k)); margin-top: 16px; }
-body.mode-en .dcard .dh .en { font: 900 calc(54px * var(--k))/calc(70px * var(--k)) var(--en); color: var(--text); margin-top: 16px; }
-body.mode-en .dcard .db .en { font-size: calc(34px * var(--k)); line-height: calc(50px * var(--k)); color: var(--soft); margin-top: 28px; }
+.dcard .dn { font: 700 calc(20px * var(--k) * var(--dk, 1)) var(--mono); color: var(--orange); letter-spacing: 4px; }
+.dcard .dh .ja { display: block; font-size: calc(54px * var(--k) * var(--dk, 1)); line-height: calc(70px * var(--k) * var(--dk, 1)); font-weight: 900; margin-top: 16px; }
+.dcard .dh .en { display: block; font: 700 calc(26px * var(--k) * var(--dk, 1)) var(--mono); color: var(--amber); letter-spacing: 1px; margin-top: 4px; }
+.dcard .db .ja { display: block; font-size: calc(34px * var(--k) * var(--dk, 1)); line-height: calc(52px * var(--k) * var(--dk, 1)); color: var(--soft); margin-top: 28px; }
+.dcard .db .en { display: block; font-size: calc(24px * var(--k) * var(--dk, 1)); line-height: calc(35px * var(--k) * var(--dk, 1)); margin-top: 16px; }
+body.mode-en .dcard .dh .en { font: 900 calc(54px * var(--k) * var(--dk, 1))/calc(70px * var(--k) * var(--dk, 1)) var(--en); color: var(--text); margin-top: 16px; }
+body.mode-en .dcard .db .en { font-size: calc(34px * var(--k) * var(--dk, 1)); line-height: calc(50px * var(--k) * var(--dk, 1)); color: var(--soft); margin-top: 28px; }
 
 /* ESP32-P4 die */
 .focus.die { grid-template-columns: 610px 1fr; top: 236px; }
@@ -387,8 +388,8 @@ body.mode-en .dcard .db .en { font-size: calc(34px * var(--k)); line-height: cal
 .blk text { font: 800 23px var(--mono); fill: #c9ced8; letter-spacing: 0; transition: fill .5s; }
 .blk.on rect { fill: #3a2408; stroke: var(--orange); filter: drop-shadow(0 0 12px rgba(247,147,26,.8)); }
 .blk.on text { fill: #ffd08a; }
-.focus.die .dcard .dh .ja { font-size: calc(50px * var(--k)); line-height: calc(64px * var(--k)); }
-.focus.die .dcard .db .ja { font-size: calc(32px * var(--k)); line-height: calc(48px * var(--k)); }
+.focus.die .dcard .dh .ja { font-size: calc(50px * var(--k) * var(--dk, 1)); line-height: calc(64px * var(--k) * var(--dk, 1)); }
+.focus.die .dcard .db .ja { font-size: calc(32px * var(--k) * var(--dk, 1)); line-height: calc(48px * var(--k) * var(--dk, 1)); }
 
 /* agreements */
 .plugs { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -489,7 +490,8 @@ body.mode-en .menu.big .item .body .en { font-size: calc(32px * var(--k)); line-
 .hero-avatar { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 4px solid var(--orange); box-shadow: 0 0 40px rgba(247,147,26,.35); display: block; }
 .hero .hero-mascot { position: absolute; left: -60px; bottom: -14px; width: auto; height: auto; right: auto; top: auto; }
 .content .avatar { position: absolute; right: 0; top: 0; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--orange); box-shadow: 0 0 30px rgba(247,147,26,.3); }
-.has-avatar .kicker, .has-avatar .h1, .has-avatar .lead { margin-right: 170px; }
+.has-avatar .kicker { margin-right: 170px; }
+.has-avatar .h1, .has-avatar .lead { margin-right: 170px; }
 .gallery { position: absolute; right: 0; top: 20px; bottom: 10px; width: 600px; display: grid; gap: 18px; }
 .gallery.n1 { grid-template: 1fr / 1fr; }
 .gallery.n2 { grid-template: 1fr 1fr / 1fr; }
@@ -531,6 +533,23 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
 .diecap { margin-top: 6px; text-align: center; }
 .diecap .ja { display: block; font-size: calc(24px * var(--k)); line-height: calc(32px * var(--k)); color: var(--soft); }
 .diecap .en { display: block; font-size: calc(20px * var(--k)); line-height: calc(28px * var(--k)); color: var(--dim); }
+
+/* where a photo or badge already sits top right, the label stays above the title */
+.device .kicker, .logpic .kicker, .has-avatar .kicker { float: none; margin: 0 0 6px; flex-direction: row; align-items: baseline; gap: 18px; text-align: left; }
+.has-avatar .kicker { margin-right: 170px; }
+.hasbadge .kicker { margin-right: 120px; }
+.quotescene .kicker { float: none; margin: 0 0 6px; flex-direction: row; align-items: baseline; gap: 18px; text-align: left; }
+/* everything after the title row starts below the label, full width */
+.kicker ~ *:not(.h1) { clear: both; }
+/* the two line label is no taller than the title beside it */
+.kicker { line-height: 1.1; gap: 0; margin-top: 2px; margin-bottom: 0; }
+.kicker > span { line-height: 1.1; }
+.conv-scene .kicker { float: none; flex-direction: row; align-items: baseline; gap: 18px; margin: 0 0 4px; text-align: left; }
+
+/* slide 18: the label stays above the title in the narrow text column */
+.photoscene .kicker { float: none; margin: 0 0 6px; flex-direction: row; align-items: baseline; gap: 18px; text-align: left; }
+/* room for the top of big letters, which reach a few pixels above their line */
+.module .content { padding-top: 8px; }
 </style></head>
 <body><div id="stage"><div id="view"><div id="plane"></div><div class="glow-veil"></div></div>
 <div id="hud"></div><div id="pagenum"></div><div id="timer"></div><div id="langhint"></div></div>
@@ -692,7 +711,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
   };
 
   L.quote = function (s) {
-    const c = h('div');
+    const c = h('div', 'quotescene');
     c.innerHTML = kicker(s.kicker) + '<div class="quote-mark rev fade" data-step="0">“</div>' +
       '<div class="quote rev fade" data-step="1" data-type="1">' + t(s.quote) + '</div>' +
       '<div class="credit rev" data-step="2">' + t(s.credit) + '</div>' +
@@ -701,7 +720,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
   };
 
   L.menu = function (s) {
-    const c = h('div');
+    const c = h('div', s.badge ? 'hasbadge' : '');
     let html = kicker(s.kicker) + '<div class="h1">' + t(s.title) + '</div>' + (s.badge ? '<div class="badge">' + esc(s.badge) + '</div>' : '');
     if (s.lead) html += '<div class="lead">' + t(s.lead) + '</div>';
     const compact = (s.items || []).length >= 4 || s.stats;
@@ -725,7 +744,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
   };
 
   L.converge = function (s) {
-    const c = h('div');
+    const c = h('div', 'conv-scene');
     c.innerHTML = kicker(s.kicker) + '<div class="lines">' + s.lines.map(l => t(l)).join('') + '</div>';
     const conv = h('div', 'conv'); c.appendChild(conv);
     const sv = svg('svg', { viewBox: '0 0 1620 300' }); conv.appendChild(sv);
@@ -1315,6 +1334,7 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
       el.style.fontSize = '';
     });
     fillWidth(mod);
+    fillCards(mod);
     typing.forEach(o => o.sp.replaceChildren(...o.kids));
     mod.classList.remove('fitting');
     cards.forEach(cd => content0.appendChild(cd)); if (lit) content0.classList.add('spotlit');
@@ -1350,6 +1370,17 @@ body.static .module .content .spotcard, body.static .module .content .spotgone {
     else for (let n = 0; n < 6; n++) { const m = (lo + hi) / 2; apply(m); if (ok()) lo = m; else hi = m; }
     if (lo === 0) items.forEach(o => { o.e.style.fontSize = ''; o.e.style.lineHeight = ''; }); else apply(lo);
     mod.dataset.fill = Math.round(lo * 100) / 100;
+  }
+  // detail cards: each card's text grows until it fills its own card
+  function fillCards(mod) {
+    mod.querySelectorAll('.dcard').forEach(cd => {
+      cd.querySelectorAll('.ja, .en').forEach(e => { e.style.fontSize = ''; e.style.lineHeight = ''; });
+      const ok = dk => { cd.style.setProperty('--dk', dk); return cd.scrollHeight <= cd.clientHeight + 1 && cd.scrollWidth <= cd.clientWidth + 1 && fits(mod); };
+      let lo = 1, hi = 2.4;
+      if (!ok(lo)) { cd.style.setProperty('--dk', 1); return; }
+      for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+      cd.style.setProperty('--dk', Math.floor(lo * 100) / 100);
+    });
   }
   function fitAll() { built.forEach(b => fitModule(b.mod)); }
 
